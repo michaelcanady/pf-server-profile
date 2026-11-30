@@ -2609,7 +2609,9 @@
                         "https://${sharepoint_host}/*"
                     ],
                     "grantTypes": [
-                        "AUTHORIZATION_CODE"
+                        "AUTHORIZATION_CODE",
+                        "CLIENT_CREDENTIALS",
+                        "TOKEN_EXCHANGE"
                     ],
                     "name": "DSP SharePoint Module",
                     "refreshRolling": "SERVER_DEFAULT",
