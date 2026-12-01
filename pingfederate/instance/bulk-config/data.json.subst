@@ -2611,6 +2611,7 @@
                     "grantTypes": [
                         "AUTHORIZATION_CODE",
                         "CLIENT_CREDENTIALS",
+                        "REFRESH_TOKEN",
                         "TOKEN_EXCHANGE"
                     ],
                     "name": "DSP SharePoint Module",
