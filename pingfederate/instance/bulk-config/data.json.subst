@@ -1791,10 +1791,148 @@
             ]
         },
         {
+            "resourceType": "/idp/tokenProcessors",
+            "operationType": "SAVE",
+            "items": [
+                {
+                    "id": "dspBearerTp",
+                    "name": "DSP Bearer Access Token Processor",
+                    "pluginDescriptorRef": {
+                        "id": "org.sourceid.wstrust.processor.oauth.BearerAccessTokenTokenProcessor"
+                    },
+                    "configuration": {
+                        "tables": [],
+                        "fields": [
+                            {
+                                "name": "Access Token Manager",
+                                "value": "dspjwtatm"
+                            },
+                            {
+                                "name": "Scope value as single string",
+                                "value": "true"
+                            }
+                        ]
+                    },
+                    "attributeContract": {
+                        "coreAttributes": [
+                            {"name": "aud"},
+                            {"name": "authorization_details"},
+                            {"name": "client_id"},
+                            {"name": "expires_at"},
+                            {"name": "iss"},
+                            {"name": "scope"}
+                        ],
+                        "extendedAttributes": [
+                            {"name": "sub"},
+                            {"name": "username"},
+                            {"name": "email"},
+                            {"name": "name"},
+                            {"name": "given_name"},
+                            {"name": "family_name"},
+                            {"name": "nationality"},
+                            {"name": "needToKnow"},
+                            {"name": "clearance"},
+                            {"name": "groups"}
+                        ]
+                    }
+                }
+            ]
+        },
+        {
             "resourceType": "/oauth/tokenExchange/processor/settings",
             "operationType": "SAVE",
             "items": [
-                {}
+                {
+                    "defaultProcessorPolicyRef": {
+                        "id": "dspTeProc"
+                    }
+                }
+            ]
+        },
+        {
+            "resourceType": "/oauth/tokenExchange/processor/policies",
+            "operationType": "SAVE",
+            "items": [
+                {
+                    "id": "dspTeProc",
+                    "name": "DSP Token Exchange Processor Policy",
+                    "actorTokenRequired": false,
+                    "attributeContract": {
+                        "coreAttributes": [
+                            {"name": "subject"}
+                        ],
+                        "extendedAttributes": [
+                            {"name": "username"},
+                            {"name": "email"},
+                            {"name": "name"},
+                            {"name": "given_name"},
+                            {"name": "family_name"},
+                            {"name": "nationality"},
+                            {"name": "needToKnow"},
+                            {"name": "clearance"},
+                            {"name": "groups"},
+                            {"name": "client_id"}
+                        ]
+                    },
+                    "processorMappings": [
+                        {
+                            "subjectTokenType": "urn:ietf:params:oauth:token-type:access_token",
+                            "subjectTokenProcessor": {
+                                "id": "dspBearerTp"
+                            },
+                            "attributeSources": [],
+                            "attributeContractFulfillment": {
+                                "subject": {
+                                    "source": {"type": "SUBJECT_TOKEN"},
+                                    "value": "sub"
+                                },
+                                "username": {
+                                    "source": {"type": "SUBJECT_TOKEN"},
+                                    "value": "username"
+                                },
+                                "email": {
+                                    "source": {"type": "SUBJECT_TOKEN"},
+                                    "value": "email"
+                                },
+                                "name": {
+                                    "source": {"type": "SUBJECT_TOKEN"},
+                                    "value": "name"
+                                },
+                                "given_name": {
+                                    "source": {"type": "SUBJECT_TOKEN"},
+                                    "value": "given_name"
+                                },
+                                "family_name": {
+                                    "source": {"type": "SUBJECT_TOKEN"},
+                                    "value": "family_name"
+                                },
+                                "nationality": {
+                                    "source": {"type": "SUBJECT_TOKEN"},
+                                    "value": "nationality"
+                                },
+                                "needToKnow": {
+                                    "source": {"type": "SUBJECT_TOKEN"},
+                                    "value": "needToKnow"
+                                },
+                                "clearance": {
+                                    "source": {"type": "SUBJECT_TOKEN"},
+                                    "value": "clearance"
+                                },
+                                "groups": {
+                                    "source": {"type": "SUBJECT_TOKEN"},
+                                    "value": "groups"
+                                },
+                                "client_id": {
+                                    "source": {"type": "SUBJECT_TOKEN"},
+                                    "value": "client_id"
+                                }
+                            },
+                            "issuanceCriteria": {
+                                "conditionalCriteria": []
+                            }
+                        }
+                    ]
+                }
             ]
         },
         {
@@ -3183,6 +3321,67 @@
                             "source": {
                                 "type": "NO_MAPPING"
                             }
+                        }
+                    },
+                    "issuanceCriteria": {
+                        "conditionalCriteria": []
+                    }
+                },
+                {
+                    "id": "urn:ietf:params:oauth:grant-type:token-exchange|dspTeProc|dspjwtatm",
+                    "accessTokenManagerRef": {
+                        "id": "dspjwtatm"
+                    },
+                    "context": {
+                        "type": "TOKEN_EXCHANGE_PROCESSOR_POLICY",
+                        "contextRef": {
+                            "id": "dspTeProc"
+                        }
+                    },
+                    "attributeSources": [],
+                    "attributeContractFulfillment": {
+                        "sub": {
+                            "source": {"type": "TOKEN_EXCHANGE_PROCESSOR_POLICY"},
+                            "value": "subject"
+                        },
+                        "username": {
+                            "source": {"type": "TOKEN_EXCHANGE_PROCESSOR_POLICY"},
+                            "value": "username"
+                        },
+                        "email": {
+                            "source": {"type": "TOKEN_EXCHANGE_PROCESSOR_POLICY"},
+                            "value": "email"
+                        },
+                        "name": {
+                            "source": {"type": "TOKEN_EXCHANGE_PROCESSOR_POLICY"},
+                            "value": "name"
+                        },
+                        "given_name": {
+                            "source": {"type": "TOKEN_EXCHANGE_PROCESSOR_POLICY"},
+                            "value": "given_name"
+                        },
+                        "family_name": {
+                            "source": {"type": "TOKEN_EXCHANGE_PROCESSOR_POLICY"},
+                            "value": "family_name"
+                        },
+                        "nationality": {
+                            "source": {"type": "TOKEN_EXCHANGE_PROCESSOR_POLICY"},
+                            "value": "nationality"
+                        },
+                        "needToKnow": {
+                            "source": {"type": "TOKEN_EXCHANGE_PROCESSOR_POLICY"},
+                            "value": "needToKnow"
+                        },
+                        "clearance": {
+                            "source": {"type": "TOKEN_EXCHANGE_PROCESSOR_POLICY"},
+                            "value": "clearance"
+                        },
+                        "groups": {
+                            "source": {"type": "TOKEN_EXCHANGE_PROCESSOR_POLICY"},
+                            "value": "groups"
+                        },
+                        "realm_access.roles": {
+                            "source": {"type": "NO_MAPPING"}
                         }
                     },
                     "issuanceCriteria": {
