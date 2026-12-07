@@ -1231,7 +1231,9 @@
                     "userAuthorizationConsentPageSetting": "INTERNAL",
                     "atmIdForOAuthGrantManagement": "",
                     "scopeForOAuthGrantManagement": "",
-                    "allowedOrigins": [],
+                    "allowedOrigins": [
+                        "https://platform.${lab_domain}"
+                    ],
                     "trackUserSessionsForLogout": false,
                     "parReferenceTimeout": 60,
                     "parReferenceLength": 24,
@@ -2119,9 +2121,10 @@
                         "attributeContractFulfillment": {
                             "sub": {
                                 "source": {
-                                    "type": "OAUTH_PERSISTENT_GRANT"
+                                    "type": "LDAP_DATA_STORE",
+                                    "id": "ad"
                                 },
-                                "value": "USER_KEY"
+                                "value": "sAMAccountName"
                             },
                             "email": {
                                 "source": {
@@ -2161,7 +2164,15 @@
                     "accessTokenManagerRef": {
                         "id": "dspjwtatm"
                     },
-                    "scopeAttributeMappings": {}
+                    "scopeAttributeMappings": {
+                        "openid": {
+                            "values": [
+                                "name",
+                                "preferred_username",
+                                "email"
+                            ]
+                        }
+                    }
                 }
             ]
         },
@@ -2444,7 +2455,8 @@
                     ],
                     "grantTypes": [
                         "AUTHORIZATION_CODE",
-                        "RESOURCE_OWNER_CREDENTIALS"
+                        "RESOURCE_OWNER_CREDENTIALS",
+                        "REFRESH_TOKEN"
                     ],
                     "name": "DSP Outlook Auth",
                     "refreshRolling": "SERVER_DEFAULT",
