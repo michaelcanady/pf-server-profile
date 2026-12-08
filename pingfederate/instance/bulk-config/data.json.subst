@@ -2448,6 +2448,66 @@
                     "requireSignedRequests": false
                 },
                 {
+                    "clientId": "dsp-email-gateway",
+                    "enabled": true,
+                    "redirectUris": [],
+                    "grantTypes": [
+                        "CLIENT_CREDENTIALS"
+                    ],
+                    "name": "DSP Email Gateway",
+                    "refreshRolling": "SERVER_DEFAULT",
+                    "refreshTokenRollingIntervalType": "SERVER_DEFAULT",
+                    "persistentGrantExpirationType": "SERVER_DEFAULT",
+                    "persistentGrantExpirationTime": 0,
+                    "persistentGrantExpirationTimeUnit": "DAYS",
+                    "persistentGrantIdleTimeoutType": "SERVER_DEFAULT",
+                    "persistentGrantIdleTimeout": 0,
+                    "persistentGrantIdleTimeoutTimeUnit": "DAYS",
+                    "persistentGrantReuseType": "SERVER_DEFAULT",
+                    "allowAuthenticationApiInit": false,
+                    "enableCookielessAuthenticationApi": false,
+                    "bypassApprovalPage": true,
+                    "restrictScopes": false,
+                    "requirePushedAuthorizationRequests": false,
+                    "requireJwtSecuredAuthorizationResponseMode": false,
+                    "restrictedScopes": [],
+                    "exclusiveScopes": [],
+                    "restrictedResponseTypes": [],
+                    "authorizationDetailTypes": [],
+                    "defaultAccessTokenManagerRef": {
+                        "id": "dspjwtatm"
+                    },
+                    "restrictToDefaultAccessTokenManager": false,
+                    "validateUsingAllEligibleAtms": false,
+                    "oidcPolicy": {
+                        "grantAccessSessionRevocationApi": false,
+                        "grantAccessSessionSessionManagementApi": false,
+                        "logoutMode": "NONE",
+                        "pingAccessLogoutCapable": false,
+                        "pairwiseIdentifierUserType": false
+                    },
+                    "clientAuth": {
+                        "type": "SECRET",
+                        "secondarySecrets": [],
+                        "secret": "${client_secret}"
+                    },
+                    "deviceFlowSettingType": "SERVER_DEFAULT",
+                    "requireProofKeyForCodeExchange": false,
+                    "refreshTokenRollingGracePeriodType": "SERVER_DEFAULT",
+                    "clientSecretRetentionPeriodType": "SERVER_DEFAULT",
+                    "requireDpop": false,
+                    "dpopProofSettings": {
+                        "requireNonce": "SERVER_DEFAULT",
+                        "lifetimeSeconds": "SERVER_DEFAULT",
+                        "enforceReplayPrevention": "SERVER_DEFAULT"
+                    },
+                    "requireOfflineAccessScopeToIssueRefreshTokens": "SERVER_DEFAULT",
+                    "offlineAccessRequireConsentPrompt": "SERVER_DEFAULT",
+                    "lockoutMaxMaliciousActionsType": "SERVER_DEFAULT",
+                    "tags": [],
+                    "requireSignedRequests": false
+                },
+                {
                     "clientId": "dsp-outlook-auth",
                     "enabled": true,
                     "redirectUris": [
